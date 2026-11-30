@@ -75,7 +75,7 @@ function renderHeader(ativo) {
   const html = `
   <div class="topbar">Frete grátis acima de R$ 5.000 · 5% OFF no Pix · Use o cupom BEMVINDO10</div>
   <header class="site"><div class="container nav">
-    <a class="logo" href="index.html">Casa<span>Nobre</span> Móveis</a>
+    <a class="logo" href="index.html" aria-label="HameSpace — página inicial"><img src="img/logo-hamespace.jpg" alt="" class="logo-img"><span class="logo-txt">Hame<span>Space</span></span></a>
     <button class="burger" aria-label="Menu" onclick="$('#menu').classList.toggle('open')">☰</button>
     <ul id="menu">
       ${li('index.html', 'Loja', 'loja')}
@@ -89,7 +89,7 @@ function renderHeader(ativo) {
   atualizarContador();
   window.addEventListener('hashchange', () => $$('#menu a').forEach((a) => a.classList.toggle('active', a.getAttribute('href') === 'admin.html' + location.hash)));
 }
-const renderFooter = () => document.body.insertAdjacentHTML('beforeend', '<footer><div class="container">© 2026 CasaNobre Móveis · Projeto acadêmico de e-commerce</div></footer>');
+const renderFooter = () => document.body.insertAdjacentHTML('beforeend', '<footer><div class="container">© 2026 HameSpace · Projeto acadêmico de e-commerce</div></footer>');
 
 /* ---- CPF (validação matemática) e máscaras ---- */
 function validarCPF(valor) {
