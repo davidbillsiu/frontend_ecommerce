@@ -28,6 +28,7 @@
     <p class="err" id="erro" role="alert"></p>
     <button class="btn block" id="btn">Cadastrar</button>
   </form>
+  <div id="g-box" style="margin-top:18px"><div style="display:flex;align-items:center;gap:10px;color:var(--muted);font-size:.8rem;margin-bottom:12px"><span style="flex:1;border-top:1px solid var(--line)"></span>ou<span style="flex:1;border-top:1px solid var(--line)"></span></div><div class="g-slot" style="display:flex;justify-content:center"></div></div>
   <p style="text-align:center;margin-top:14px">Já tem conta? <a href="login.html">Entrar</a></p>
 </div></main>
 <script>
@@ -48,5 +49,6 @@ $('#f').addEventListener('submit', async (e) => {
     Sessao.salvar(r.token, r.usuario); toast('Conta criada!', 'ok'); setTimeout(() => (location.href = 'index.html'), 600);
   } catch (err) { $('#erro').textContent = err.message; $('#btn').disabled = false; }
 });
+iniciarGoogle('g-box', (r) => { location.href = destinoGoogle(r, null); });
 renderFooter();
 </script></body></html>

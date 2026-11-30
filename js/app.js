@@ -158,3 +158,33 @@ function itemDeCarrinho(p, v, montagem = false) {
   const img = (p.imagens || []).find((i) => i.variacao_sku_id === v.id) || (p.imagens || [])[0];
   return { variacao_sku_id: v.id, produto_id: p.id, nome: p.nome, cor: v.cor_acabamento, preco: Number(v.preco_por), imagem: img?.url_imagem || '', estoque: v.estoque_atual, requer_montagem: p.requer_montagem, montagem };
 }
+
+/* ---- Login com Google (Google Identity Services) ---- */
+function iniciarGoogle(containerId, aposLogin) {
+  const id = window.GOOGLE_CLIENT_ID || '';
+  const box = document.getElementById(containerId);
+  if (!box || !/^[0-9]+-.+\.apps\.googleusercontent\.com$/.test(id)) { if (box) box.style.display = 'none'; return; }
+  const s = document.createElement('script');
+  s.src = 'https://accounts.google.com/gsi/client'; s.async = true; s.defer = true;
+  s.onerror = () => { box.style.display = 'none'; };
+  s.onload = () => {
+    google.accounts.id.initialize({
+      client_id: id,
+      callback: async (resp) => {
+        try {
+          const r = await api('/login/google', { method: 'POST', body: { credential: resp.credential } });
+          Sessao.salvar(r.token, r.usuario);
+          aposLogin(r);
+        } catch (e) { toast(e.message, 'err'); }
+      },
+    });
+    google.accounts.id.renderButton(box.querySelector('.g-slot'), { theme: 'outline', size: 'large', text: 'continue_with', locale: 'pt-BR', width: Math.min(360, box.clientWidth || 360) });
+  };
+  document.head.appendChild(s);
+}
+// destino após login com Google: completar cadastro (CPF/endereço) ou voltar ao que o usuário queria
+function destinoGoogle(r, next) {
+  if (['admin', 'logistica'].includes(r.usuario.tipo_perfil)) return 'admin.html#vendas';
+  if (!r.usuario.cpf_cnpj) return 'perfil.html?completar=1';
+  return next && /^[a-z0-9_-]+\.html/i.test(next) ? next : 'index.html';
+}

@@ -7,6 +7,7 @@
     <p class="err" id="erro" role="alert"></p>
     <button class="btn block" id="btn">Entrar</button>
   </form>
+  <div id="g-box" style="margin-top:18px"><div style="display:flex;align-items:center;gap:10px;color:var(--muted);font-size:.8rem;margin-bottom:12px"><span style="flex:1;border-top:1px solid var(--line)"></span>ou<span style="flex:1;border-top:1px solid var(--line)"></span></div><div class="g-slot" style="display:flex;justify-content:center"></div></div>
   <p style="text-align:center;margin-top:14px">Ainda não tem conta? <a href="cadastro.html">Cadastre-se</a></p>
   <p class="hint" style="text-align:center">Demo: cliente@moveis.com / Cliente@123 · admin@moveis.com / Admin@123</p>
 </div></main>
@@ -23,5 +24,6 @@ $('#f').addEventListener('submit', async (e) => {
     location.href = destino;
   } catch (err) { $('#erro').textContent = err.message; $('#btn').disabled = false; }
 });
+iniciarGoogle('g-box', (r) => { location.href = destinoGoogle(r, next); });
 renderFooter();
 </script></body></html>
